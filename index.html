@@ -8,16 +8,16 @@
 <meta name="description" content="Café mexicano de origen, comprado directo a familias productoras. Recorre la finca, habla con quien lo cultiva y elige tu café.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%2311100E'/%3E%3Ccircle cx='60' cy='44' r='10' fill='%23C8A15A'/%3E%3Cpath d='M14 86 L44 52 L60 70 L78 42 L106 86 Z' fill='%23EFE8DC'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#11100E">
-<link rel="canonical" href="https://nomadacafe-5ho2.netlify.app/">
+<link rel="canonical" href="https://biomechatronics91-dotcom.github.io/nomada-cafe/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Nómada Café">
 <meta property="og:title" content="Nómada Café · Café de origen mexicano">
 <meta property="og:description" content="Café mexicano de origen, comprado directo a familias productoras. Recorre la finca, habla con quien lo cultiva y elige tu café.">
-<meta property="og:url" content="https://nomadacafe-5ho2.netlify.app/">
-<meta property="og:image" content="https://nomadacafe-5ho2.netlify.app/fotos-alta/ia-finca-amanecer.jpg">
+<meta property="og:url" content="https://biomechatronics91-dotcom.github.io/nomada-cafe/">
+<meta property="og:image" content="https://biomechatronics91-dotcom.github.io/nomada-cafe/fotos-alta/ia-finca-amanecer.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nómada Café","url":"https://nomadacafe-5ho2.netlify.app/","description":"Marca mexicana de café de especialidad de origen, comprado directo a familias productoras de Chiapas, Veracruz, Oaxaca y Puebla.","email":"hola@nomadacafe.mx","areaServed":"MX"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Nómada Café","url":"https://biomechatronics91-dotcom.github.io/nomada-cafe/","description":"Marca mexicana de café de especialidad de origen, comprado directo a familias productoras de Chiapas, Veracruz, Oaxaca y Puebla.","email":"hola@nomadacafe.mx","areaServed":"MX"}</script>
 
 <link rel="preload" href="fonts/instrument-serif-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/inter-tight-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -1351,7 +1351,11 @@ $('#riGo').addEventListener('click',brewGo);$('#riReset').addEventListener('clic
 $('#riRadio').addEventListener('click',()=>{$('#rPlay').click();setTimeout(riRadioState,400)});
 $('#riPlay').addEventListener('click',()=>{const v=$('#riVid');if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;v.play().then(()=>v.parentNode.classList.add('playing')).catch(()=>{})});
 $('#riTips').addEventListener('click',e=>{const b=e.target.closest('[data-tip]');if(!b)return;$$('#riTips button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#riTip').value=b.dataset.tip;$('#riTipNote').hidden=b.dataset.tip==='0'});
+/* GitHub Pages no recibe formularios: ahí se abre un correo ya escrito */
+const SOLO_CORREO=/\.github\.io$/.test(location.hostname);
+function abrirCorreo(asunto,cuerpo){location.href='mailto:hola@nomadacafe.mx?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo)}
 $('#riForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#riMsg');
+  if(SOLO_CORREO){abrirCorreo('Mensaje para el productor · lote '+$('#riLot').value,$('#riText').value+'\n\n'+$('#riFrom').value);m.textContent='Abrimos tu correo con el mensaje listo. Solo falta que lo envíes.';return}
   try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});m.textContent=r.ok?'Gracias. Tu mensaje le llegará a la familia con el pago de la cosecha.':'Guardamos tu mensaje. Se enviará cuando el sitio esté publicado.'}catch(err){m.textContent='Guardamos tu mensaje. Se enviará cuando el sitio esté publicado.'}
   $('#riText').value=''});
 $('#riPass').textContent='Ver mi pasaporte';$('#riPass').addEventListener('click',()=>{closeRitual();setTimeout(()=>{const t=$('#pasaporte');lenis?lenis.scrollTo(t):t.scrollIntoView()},100)});
@@ -1365,6 +1369,7 @@ new MutationObserver(riRadioState).observe($('#radio'),{attributes:true,attribut
 
 /* ---------- subscribe (Netlify Forms when published there) ---------- */
 $('#subForm').addEventListener('submit',e=>{
+  if(SOLO_CORREO){e.preventDefault();abrirCorreo('Avísame cuando abra la tienda','Quiero recibir noticias de Nómada Café. Mi correo: '+$('#email').value);$('#subMsg').textContent='Abrimos tu correo con el mensaje listo. Solo falta que lo envíes.';return}
   const onNetlify=/netlify\.app$|nomada/.test(location.hostname)&&!/claude/.test(location.hostname);
   if(onNetlify)return;
   e.preventDefault();$('#subMsg').textContent='Esta es una vista previa: el registro de correos funciona en el sitio publicado.';
