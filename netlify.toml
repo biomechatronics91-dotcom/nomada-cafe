@@ -1,0 +1,9 @@
+[build]
+  publish = "."
+
+# Las pistas de musica/ son privadas hasta confirmar licencia: no se sirven en la web.
+[[redirects]]
+  from = "/musica/*"
+  to = "/404.html"
+  status = 404
+  force = true

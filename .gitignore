@@ -1,0 +1,16 @@
+# Música privada: no publicar sin licencia de los artistas
+/musica/
+
+# Material de trabajo que el sitio no usa
+/respaldos/
+/version-anterior/
+/produccion/
+/capturas/
+/qr/
+/muestra-canal-*.mp3
+/prompts-suno-udio.md
+/LEEME.txt
+
+# Originales en alta: solo se publica la imagen que sale al compartir el enlace
+/fotos-alta/*
+!/fotos-alta/ia-finca-amanecer.jpg
