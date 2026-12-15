@@ -141,6 +141,7 @@
       v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
       v.poster = img(s.i); v.src = vid(s.v);
       ly.m.appendChild(v);
+      v.addEventListener('canplay', function () { if (playing && W.classList.contains('on') && ly.el.style.opacity !== '0') v.play().catch(function () {}); });
     }
     ly.fog[0].style.opacity = s.fog ? (s.fog > 1 ? 1 : .6) : 0;
     ly.fog[1].style.opacity = s.fog > 1 ? .9 : 0;
@@ -188,6 +189,7 @@
     a.el.style.opacity = 0; a.m.style.filter = '';
     var v = a.m.querySelector('video'); if (v) v.pause();
     cur = 1 - cur; idx = trans.to; trans = null;
+    var cv = layers[cur].m.querySelector('video'); if (cv && playing) cv.play().catch(function () {});
     t0 = now() - (RM ? 0 : TRANS * .45); paused = 0; if (!playing) pauseAt = now();
     caption(); preload(ruta.p[idx + 1]);
   }
