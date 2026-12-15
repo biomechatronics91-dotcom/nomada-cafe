@@ -56,7 +56,7 @@
     '@keyframes wksun{from{opacity:.55}to{opacity:1}}',
     '.wk-vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 45%,rgba(0,0,0,.55) 100%),linear-gradient(transparent 55%,rgba(0,0,0,.75))}',
     '.wk-bar{position:absolute;left:0;right:0;height:6vh;background:#000;pointer-events:none;transition:height 1.2s cubic-bezier(.16,1,.3,1)}.wk-bar.t{top:0}.wk-bar.b{bottom:0}',
-    '@media(max-width:760px){.wk-bar{height:0}}',
+    '@media(max-width:760px){.wk-bar{height:0}.wk-tt small{display:none}.wk-tt b{font-size:20px}}',
     '.wk-top{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:clamp(14px,3vw,26px) clamp(16px,4vw,48px);z-index:3}',
     '.wk-tt small{display:block;color:#C8A15A;font-size:12px;letter-spacing:.04em}.wk-tt b{font:400 clamp(20px,2.4vw,28px) "Instrument Serif",Georgia,serif}',
     '.wk-btns{display:flex;gap:8px}',
