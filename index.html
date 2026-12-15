@@ -702,6 +702,23 @@ html.js .reveal-line>span{transform:translateY(105%)}
 .co .nf textarea{min-height:84px}
 .co .back{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0;justify-self:start;font-size:13px}
 .cart-f[hidden]{display:none}
+.vr{padding:clamp(90px,12vw,160px) 0 clamp(40px,6vw,80px)}
+.vr-g{display:grid;grid-template-columns:1.6fr 1fr 1fr;grid-template-rows:repeat(2,minmax(220px,30vh));gap:14px}
+.vr-c{position:relative;overflow:hidden;border-radius:22px;border:1px solid var(--line);background:var(--bg2);padding:0;text-align:left;display:flex;align-items:flex-end;isolation:isolate}
+.vr-c.big{grid-row:span 2}
+.vr-c:nth-child(4){grid-column:2 / span 2}
+.vr-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:center/cover;z-index:-2;transition:transform 1.4s var(--ease)}
+.vr-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 30%,rgba(10,9,8,.88))}
+.vr-c:hover .vr-bg{transform:scale(1.06)}
+.vr-t{display:grid;gap:4px;padding:clamp(18px,2.4vw,30px)}
+.vr-t small{color:var(--gold);font-size:12px}
+.vr-t b{font:400 clamp(26px,2.6vw,40px)/1 var(--serif)}
+.vr-c.big .vr-t b{font-size:clamp(34px,4.4vw,64px)}
+.vr-t>span{color:#D5CCBE;font-size:14px}
+.vr-t i{font-style:normal;display:inline-flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;font-weight:500;color:var(--gold2)}
+.vr-t i svg{width:14px;height:14px}
+@media(max-width:900px){.vr-g{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:240px}.vr-c.big{grid-column:1 / -1;grid-row:auto;min-height:360px}.vr-c:nth-child(4){grid-column:auto}}
+@media(max-width:560px){.vr-g{grid-template-columns:1fr}}
 footer .legal{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;font-size:13px}
 footer .legal a{color:var(--ink);opacity:.8}
 @media(max-width:860px){.ct-g{grid-template-columns:1fr}.nf .two{grid-template-columns:1fr}}
@@ -726,7 +743,7 @@ footer .legal a{color:var(--ink);opacity:.8}
       <b>Nómada</b>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="#recorrido">La finca</a><a href="#productores">Productores</a><a href="#tienda">Tienda</a><a href="#quiz">Tu café ideal</a><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a><a href="#contacto">Contacto</a>
+      <a href="#recorridos">Recorridos</a><a href="#productores">Productores</a><a href="#tienda">Tienda</a><a href="#quiz">Tu café ideal</a><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a><a href="#contacto">Contacto</a>
     </nav>
     <div class="tools">
       <button class="bagbtn" id="bagBtn" aria-label="Abrir bolsa de compra">Bolsa <i id="bagCount">0</i></button>
@@ -735,7 +752,7 @@ footer .legal a{color:var(--ink);opacity:.8}
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menú móvil">
-  <a href="#recorrido">La finca</a><a href="#productores">Productores</a><a href="#tienda">Tienda</a><a href="#quiz">Tu café ideal</a><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a><a href="#contacto">Contacto</a><a href="#preguntas">Preguntas frecuentes</a>
+  <a href="#recorridos">Recorridos</a><a href="#productores">Productores</a><a href="#tienda">Tienda</a><a href="#quiz">Tu café ideal</a><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a><a href="#contacto">Contacto</a><a href="#preguntas">Preguntas frecuentes</a>
 </nav>
 
 <main>
@@ -751,7 +768,7 @@ footer .legal a{color:var(--ink);opacity:.8}
     <div class="row">
       <p class="lead">Café mexicano de especialidad, comprado directo a familias de la montaña. Recorre la finca, conoce a quien lo cultiva y llévate tu café en grano, molido o verde para tostar.</p>
       <div class="ctas">
-        <button class="btn solid mag" data-tour="0">Entrar a la finca <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
+        <button class="btn solid mag" data-walk="completa">Entrar a la finca <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></button>
         <a class="btn mag" href="#tienda">Ver cafés</a>
       </div>
     </div>
@@ -788,6 +805,30 @@ footer .legal a{color:var(--ink);opacity:.8}
     <div class="s" data-up><b data-count="3">0</b><span>pasadas de cosecha a mano, solo cereza roja</span></div>
     <div class="s" data-up><b data-count="36">0</b><span>horas máximas de fermentación controlada</span></div>
     <div class="s" data-up><b data-count="100" data-suf="%">0</b><span>de los lotes con código para rastrear su origen</span></div>
+  </div>
+</section>
+
+<section class="vr" id="recorridos">
+  <div class="wrap">
+    <div class="sh"><h2><span class="reveal-line"><span>Recorridos</span></span><span class="reveal-line"><span><em class="it gold">virtuales</em></span></span></h2><p>Camina la finca en primera persona: la vereda entre la neblina, el cafetal bajo sombra, la cosecha, el secado y el tueste, con el sonido de la montaña. Ponte audífonos.</p></div>
+    <div class="vr-g">
+      <button class="vr-c big" data-walk="completa" aria-label="Iniciar caminata: la finca completa">
+        <video class="vr-bg" id="vrVid" muted loop playsinline preload="none" poster="media/ia-finca-amanecer-m.webp" aria-hidden="true"></video>
+        <span class="vr-t"><small>11 paradas · 1.5 min</small><b>La finca completa</b><span>De la montaña al amanecer hasta tu taza.</span><i>Empezar a caminar <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+      </button>
+      <button class="vr-c" data-walk="cafetal" aria-label="Iniciar caminata por el cafetal">
+        <span class="vr-bg" style="background-image:url(media/niebla-s.webp)"></span>
+        <span class="vr-t"><small>8 paradas · 1 min</small><b>Caminata por el cafetal</b><span>Neblina, sombra y cosecha a mano.</span><i>Caminar <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+      </button>
+      <button class="vr-c" data-walk="beneficio" aria-label="Iniciar caminata del beneficio a tu taza">
+        <span class="vr-bg" style="background-image:url(media/secado-camas-s.webp)"></span>
+        <span class="vr-t"><small>9 paradas · 1.2 min</small><b>Del beneficio a tu taza</b><span>Agua, sol, fuego y prueba final.</span><i>Caminar <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+      </button>
+      <button class="vr-c" data-tour="0" aria-label="Abrir recorrido con puntos de interés">
+        <span class="vr-bg" style="background-image:url(media/cereza-rama-s.webp)"></span>
+        <span class="vr-t"><small>8 estaciones · a tu ritmo</small><b>Explora con puntos de interés</b><span>Detente en cada etapa y toca los detalles.</span><i>Explorar <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i></span>
+      </button>
+    </div>
   </div>
 </section>
 
@@ -981,7 +1022,7 @@ footer .legal a{color:var(--ink);opacity:.8}
   <div class="wrap">
     <div class="fg2">
       <div><a class="brand" href="#inicio"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#C8A15A" stroke-width="4"/><circle cx="60" cy="44" r="10" fill="#C8A15A"/><path d="M14 86 L44 52 L60 70 L78 42 L106 86 Z" fill="#EFE8DC"/></svg><b>Nómada Café</b></a><p style="max-width:320px">Café mexicano de origen. Grano verde, tostado en grano y molido, en tueste claro, medio y oscuro.</p></div>
-      <div><h5>Explora</h5><ul><li><a href="#recorrido">La finca</a></li><li><a href="#productores">Productores</a></li><li><a href="#impacto">Impacto</a></li><li><a href="#pasaporte">Pasaporte</a></li><li><a href="#quiz">Tu café ideal</a></li></ul></div>
+      <div><h5>Explora</h5><ul><li><a href="#recorrido">El viaje del grano</a></li><li><a href="#recorridos">Recorridos virtuales</a></li><li><a href="#productores">Productores</a></li><li><a href="#impacto">Impacto</a></li><li><a href="#pasaporte">Pasaporte</a></li><li><a href="#quiz">Tu café ideal</a></li></ul></div>
       <div><h5>Tienda</h5><ul><li><a href="#cafes">Cafés de esta cosecha</a></li><li><a href="#omap">Mapa de origen</a></li><li><a href="#presentaciones">Presentaciones</a></li><li><a href="#presentaciones" data-filter="verde">Grano verde</a></li><li><a href="#suscribete">Suscripción</a></li></ul></div>
       <div><h5>Ayuda</h5><ul id="ftHelp"><li><a href="#contacto">Contacto</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="#contacto" data-motivo="Mayoreo para mi cafetería">Mayoreo para cafeterías</a></li><li><a href="envios-y-devoluciones.html">Envíos y devoluciones</a></li></ul></div>
     </div>
@@ -1094,6 +1135,7 @@ footer .legal a{color:var(--ink);opacity:.8}
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
 <script src="js/radio.js" defer></script>
+<script src="js/caminata.js" defer></script>
 <script>
 {
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -1498,6 +1540,9 @@ $('#subForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('
   m.textContent=r==='ok'?'Listo. Te avisamos primero cuando abra la tienda.':'Abrimos tu correo con el mensaje listo. Solo falta que lo envíes.';if(r==='ok')$('#email').value='';
 });
 
+/* ---------- recorridos virtuales: vista previa en video solo cuando se ve ---------- */
+(function(){const v=$('#vrVid');if(!v||RM)return;const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!v.src)v.src=matchMedia('(max-width:760px)').matches?'media/v-cosecha-m.mp4':'media/v-cosecha.mp4';v.play().catch(()=>{})}else v.pause()}),{threshold:.2});io.observe(v)})();
+
 /* ---------- contacto ---------- */
 (function(){const i=[['Correo','<a href="mailto:'+NOMADA.correo+'">'+NOMADA.correo+'</a>']];
   if(NOMADA.whatsapp)i.push(['WhatsApp','<a href="https://wa.me/'+NOMADA.whatsapp+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>']);
@@ -1572,7 +1617,7 @@ function playHero(){if(vid){vid.play().then(()=>{$('.hero .poster').style.opacit
 if(!hasG){document.documentElement.classList.remove('js');playHero();$('#loader')&&$('#loader').remove();$$('.bar .fl').forEach(f=>f.style.width=f.dataset.w+'%');$$('[data-count]').forEach(c=>c.textContent=Number(c.dataset.count).toLocaleString('es-MX')+(c.dataset.suf||''));}
 else{
   gsap.registerPlugin(ScrollTrigger);
-  if(!RM&&typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.09,smoothWheel:true});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1&&$(h)){e.preventDefault();lenis.scrollTo(h,{offset:-10,duration:1.6})}}))}
+  if(!RM&&typeof Lenis!=='undefined'){lenis=new Lenis({lerp:.09,smoothWheel:true});window.nomadaLenis=lenis;lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const h=a.getAttribute('href');if(h.length>1&&$(h)){e.preventDefault();lenis.scrollTo(h,{offset:-10,duration:1.6})}}))}
   /* loader */
   const ld=$('#loader'),ct=$('.ct',ld);const o={v:0};
   const intro=gsap.timeline();
