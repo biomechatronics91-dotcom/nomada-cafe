@@ -8,6 +8,12 @@
 <meta name="description" content="Café mexicano de origen, comprado directo a familias productoras. Recorre la finca, habla con quien lo cultiva y elige tu café.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%2311100E'/%3E%3Ccircle cx='60' cy='44' r='10' fill='%23C8A15A'/%3E%3Cpath d='M14 86 L44 52 L60 70 L78 42 L106 86 Z' fill='%23EFE8DC'/%3E%3C/svg%3E">
 <meta name="theme-color" content="#11100E">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="twitter:title" content="Nómada Café · Café de origen mexicano">
+<meta name="twitter:description" content="Café mexicano de origen, comprado directo a familias productoras. Recorre la finca, habla con quien lo cultiva y elige tu café.">
+<meta name="twitter:image" content="https://biomechatronics91-dotcom.github.io/nomada-cafe/fotos-alta/ia-finca-amanecer.jpg">
 <link rel="canonical" href="https://biomechatronics91-dotcom.github.io/nomada-cafe/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
@@ -664,6 +670,41 @@ html.js .hero .row,html.js .hero .meta{opacity:0}
 html.js [data-up]{opacity:0;transform:translateY(40px)}
 html.js .reveal-line>span{transform:translateY(105%)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}html.js [data-up],html.js .hero .row,html.js .hero .meta{opacity:1;transform:none}html.js .hero h1 .l>span,html.js .reveal-line>span{transform:none}.grain{display:none}}
+
+/* contacto, preguntas frecuentes y pedido */
+.ct{padding:clamp(90px,12vw,160px) 0;border-top:1px solid var(--line)}
+.ct-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(30px,5vw,80px);align-items:start}
+.ct-info{display:grid;gap:18px;margin-top:26px}
+.ct-info a,.ct-info span{display:block;font-size:15px}.ct-info small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.ct-info a{text-decoration:none;color:var(--gold2)}.ct-info a:hover{text-decoration:underline}
+.nf{display:grid;gap:14px}
+.nf .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.nf label{display:grid;gap:6px;font-size:13px;color:var(--mute)}
+.nf input,.nf select,.nf textarea{width:100%;min-height:50px;border-radius:14px;border:1px solid var(--line);background:var(--bg2);padding:12px 16px;font-size:16px;color:var(--ink)}
+.nf textarea{min-height:120px;resize:vertical;font:inherit}
+.nf input:focus,.nf select:focus,.nf textarea:focus{border-color:var(--gold);outline:none}
+.nf .chk{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute)}.nf .chk input{width:18px;height:18px;min-height:0;margin-top:2px;accent-color:var(--gold)}
+.nf .chk a{color:var(--gold2)}
+.nf .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.nf-msg{min-height:20px;font-size:14px;color:var(--gold2);margin:0}
+.faq{padding:0 0 clamp(90px,12vw,160px)}
+.faq-l{max-width:900px;border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:clamp(18px,2vw,22px);font-family:var(--serif)}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--gold);font-family:var(--sans);font-size:22px;line-height:1;transition:transform .3s var(--ease)}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:0 0 22px;color:#D5CCBE;max-width:720px}
+.faq details a{color:var(--gold2)}
+.co{display:grid;gap:12px;padding-top:6px;border-top:1px solid var(--line)}
+.co h4{margin:6px 0 0;font-size:15px}
+.co .nf input,.co .nf textarea{min-height:46px;font-size:15px}
+.co .nf textarea{min-height:84px}
+.co .back{background:none;border:0;color:var(--mute);text-decoration:underline;padding:0;justify-self:start;font-size:13px}
+.cart-f[hidden]{display:none}
+footer .legal{display:flex;flex-wrap:wrap;gap:8px 22px;margin:0 0 18px;font-size:13px}
+footer .legal a{color:var(--ink);opacity:.8}
+@media(max-width:860px){.ct-g{grid-template-columns:1fr}.nf .two{grid-template-columns:1fr}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -685,7 +726,7 @@ html.js .reveal-line>span{transform:translateY(105%)}
       <b>Nómada</b>
     </a>
     <nav class="nav" aria-label="Principal">
-      <a href="#recorrido">La finca</a><a href="#productores">Productores</a><a href="#tienda">Tienda</a><a href="#quiz">Tu café ideal</a><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a>
+      <a href="#recorrido">La finca</a><a href="#productores">Productores</a><a href="#tienda">Tienda</a><a href="#quiz">Tu café ideal</a><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a><a href="#contacto">Contacto</a>
     </nav>
     <div class="tools">
       <button class="bagbtn" id="bagBtn" aria-label="Abrir bolsa de compra">Bolsa <i id="bagCount">0</i></button>
@@ -694,7 +735,7 @@ html.js .reveal-line>span{transform:translateY(105%)}
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="Menú móvil">
-  <a href="#recorrido">La finca</a><a href="#productores">Productores</a><a href="#tienda">Tienda</a><a href="#quiz">Tu café ideal</a><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a>
+  <a href="#recorrido">La finca</a><a href="#productores">Productores</a><a href="#tienda">Tienda</a><a href="#quiz">Tu café ideal</a><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a><a href="#contacto">Contacto</a><a href="#preguntas">Preguntas frecuentes</a>
 </nav>
 
 <main>
@@ -883,7 +924,7 @@ html.js .reveal-line>span{transform:translateY(105%)}
     <p class="kicker">Suscripción</p>
     <h2>Que nunca<br><em class="it gold">te falte</em> café.</h2>
     <p style="max-width:460px;color:#D5CCBE;margin:0 0 26px">Elige tu café y cada cuánto lo quieres: cada 2 o 4 semanas, recién tostado y sin tener que acordarte. Déjanos tu correo y te avisamos primero cuando abramos la tienda.</p>
-    <form class="sub" id="subForm" name="suscripcion" method="POST" data-netlify="true">
+    <form class="sub" id="subForm" name="suscripcion">
       <input type="hidden" name="form-name" value="suscripcion">
       <label for="email" style="position:absolute;left:-9999px">Tu correo</label>
       <input id="email" name="email" type="email" required placeholder="tu@correo.com" autocomplete="email">
@@ -892,17 +933,60 @@ html.js .reveal-line>span{transform:translateY(105%)}
     <p class="sub-msg" id="subMsg" aria-live="polite"></p>
   </div>
 </section>
+
+<section class="ct" id="contacto">
+  <div class="wrap ct-g">
+    <div>
+      <p class="kicker">Contacto</p>
+      <h2 class="serif" style="font-size:clamp(44px,6vw,92px);line-height:.92;margin:0 0 22px;letter-spacing:-.02em">Hablemos<br><em class="it gold">de café</em></h2>
+      <p style="color:#D5CCBE;max-width:440px;margin:0">Pedidos, mayoreo para cafeterías, regalos para empresas o un mensaje para las familias productoras. Te respondemos en un día hábil.</p>
+      <div class="ct-info" id="ctInfo"></div>
+    </div>
+    <form class="nf" id="ctForm" novalidate>
+      <div class="two">
+        <label>Tu nombre<input name="nombre" required autocomplete="name"></label>
+        <label>Tu correo<input name="correo" type="email" required autocomplete="email"></label>
+      </div>
+      <div class="two">
+        <label>Teléfono (opcional)<input name="telefono" type="tel" autocomplete="tel"></label>
+        <label>Motivo<select name="motivo"><option>Quiero comprar café</option><option>Mayoreo para mi cafetería</option><option>Regalos para empresa</option><option>Soy productor y quiero ser aliado</option><option>Duda sobre un pedido</option><option>Otro</option></select></label>
+      </div>
+      <label>Mensaje<textarea name="mensaje" required></textarea></label>
+      <label class="hp" aria-hidden="true">No llenar<input name="botcheck" tabindex="-1" autocomplete="off"></label>
+      <label class="chk"><input type="checkbox" name="acepto" required><span>Leí el <a href="aviso-de-privacidad.html">aviso de privacidad</a> y acepto que usen mis datos para responderme.</span></label>
+      <button class="btn solid" type="submit" style="justify-self:start">Enviar mensaje</button>
+      <p class="nf-msg" id="ctMsg" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="faq" id="preguntas">
+  <div class="wrap">
+    <div class="sh"><h2><span class="reveal-line"><span>Preguntas</span></span><span class="reveal-line"><span><em class="it gold">frecuentes</em></span></span></h2><p>Lo que más nos preguntan antes de su primera bolsa.</p></div>
+    <div class="faq-l">
+      <details><summary>¿Cómo hago un pedido y cómo pago?</summary><p>Arma tu bolsa en la tienda y toca "Hacer mi pedido". Llena tus datos de entrega y nos llega tu pedido. Te respondemos con el total exacto (café y envío) y las formas de pago disponibles. No se cobra nada hasta que tú confirmes.</p></details>
+      <details><summary>¿A dónde envían y cuánto tarda?</summary><p>Enviamos a toda la República Mexicana por paquetería. El costo y el tiempo dependen de tu código postal; te los confirmamos junto con el total antes de que pagues. Tostamos cada semana, así que tu café sale fresco del tostador.</p></details>
+      <details><summary>¿Qué molienda elijo?</summary><p>Si tienes molino, pide grano entero: dura fresco más tiempo. Si no, elige según tu cafetera: fina para espresso y moka, media para V60, Chemex y cafetera de goteo, y gruesa para prensa francesa y café de olla.</p></details>
+      <details><summary>¿Cuánto dura fresco y cómo lo guardo?</summary><p>El café sabe mejor entre la primera y la sexta semana después del tueste. Guárdalo en su bolsa bien cerrada, lejos de la luz, el calor y la humedad. No lo metas al refrigerador: absorbe olores y humedad.</p></details>
+      <details><summary>¿Cómo funciona la suscripción?</summary><p>Eliges tu café y la frecuencia (cada 2 o 4 semanas) y te llega recién tostado sin que tengas que acordarte. Puedes cambiar de café, pausar o cancelar cuando quieras escribiéndonos.</p></details>
+      <details><summary>¿Venden a cafeterías y negocios?</summary><p>Sí. Tenemos grano tostado y grano verde por kilo y por costal para cafeterías, restaurantes y tostadores. Escríbenos en el <a href="#contacto">formulario de contacto</a> eligiendo "Mayoreo para mi cafetería".</p></details>
+      <details><summary>¿Qué pasa si mi café llega dañado o no es lo que pedí?</summary><p>Avísanos con una foto en los 5 días hábiles siguientes a recibirlo y te lo reponemos o te devolvemos tu dinero. Todos los detalles están en <a href="envios-y-devoluciones.html">envíos y devoluciones</a>.</p></details>
+      <details><summary>¿Cómo sé de qué finca viene mi café?</summary><p>Cada bolsa trae un código de lote y un QR. Escríbelo en "Rastrea tu bolsa" o escanea el QR: se abre el recorrido de esa finca y se sella tu Pasaporte Nómada.</p></details>
+    </div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="wrap">
     <div class="fg2">
       <div><a class="brand" href="#inicio"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" fill="none" stroke="#C8A15A" stroke-width="4"/><circle cx="60" cy="44" r="10" fill="#C8A15A"/><path d="M14 86 L44 52 L60 70 L78 42 L106 86 Z" fill="#EFE8DC"/></svg><b>Nómada Café</b></a><p style="max-width:320px">Café mexicano de origen. Grano verde, tostado en grano y molido, en tueste claro, medio y oscuro.</p></div>
-      <div><h5>Explora</h5><ul><li><a href="#recorrido">La finca</a></li><li><a href="#productores">Productores</a></li><li><a href="#impacto">Impacto</a><a href="#pasaporte">Pasaporte</a></li></ul></div>
+      <div><h5>Explora</h5><ul><li><a href="#recorrido">La finca</a></li><li><a href="#productores">Productores</a></li><li><a href="#impacto">Impacto</a></li><li><a href="#pasaporte">Pasaporte</a></li><li><a href="#quiz">Tu café ideal</a></li></ul></div>
       <div><h5>Tienda</h5><ul><li><a href="#cafes">Cafés de esta cosecha</a></li><li><a href="#omap">Mapa de origen</a></li><li><a href="#presentaciones">Presentaciones</a></li><li><a href="#presentaciones" data-filter="verde">Grano verde</a></li><li><a href="#suscribete">Suscripción</a></li></ul></div>
-      <div><h5>Contacto</h5><ul><li>hola@nomadacafe.mx</li><li>Mayoreo para cafeterías</li><li>Instagram · TikTok</li></ul></div>
+      <div><h5>Ayuda</h5><ul id="ftHelp"><li><a href="#contacto">Contacto</a></li><li><a href="#preguntas">Preguntas frecuentes</a></li><li><a href="#contacto" data-motivo="Mayoreo para mi cafetería">Mayoreo para cafeterías</a></li><li><a href="envios-y-devoluciones.html">Envíos y devoluciones</a></li></ul></div>
     </div>
     <div class="big serif">Nómada</div>
+    <nav class="legal" aria-label="Legal"><a href="aviso-de-privacidad.html">Aviso de privacidad</a><a href="terminos.html">Términos y condiciones</a><a href="envios-y-devoluciones.html">Envíos y devoluciones</a><span>© <span id="yr">2026</span> Nómada Café · Hecho en México</span></nav>
     <p>Fotos y videos reales de Unsplash y Pixabay, con licencia de uso comercial gratuito. Retratos de productores, bolsas y la vista de la finca al amanecer generados con IA.</p>
     <details><summary>Créditos de fotografía</summary><p id="credits"></p></details>
   </div>
@@ -933,7 +1017,7 @@ html.js .reveal-line>span{transform:translateY(105%)}
 <aside class="drawer" id="cart" aria-label="Bolsa de compra" aria-hidden="true">
   <div class="dh"><div class="who"><b>Tu bolsa</b><small id="cartSub">0 cafés</small></div><button class="x" data-close aria-label="Cerrar bolsa">✕</button></div>
   <div class="cart-items" id="cartItems"></div>
-  <div class="cart-f"><button class="btn solid" id="checkout" style="justify-content:center">Pagar</button><p id="cartNote">Los precios y el pago en línea se activan al conectar la tienda.</p></div>
+  <div class="cart-f" id="cartF"><button class="btn solid" id="checkout" style="justify-content:center">Hacer mi pedido</button><p id="cartNote">Te confirmamos el total con envío antes de cobrarte nada.</p></div>
 </aside>
 
 <div class="ri" id="ritual" role="dialog" aria-modal="true" aria-label="Recorrido por la finca" aria-hidden="true">
@@ -980,7 +1064,7 @@ html.js .reveal-line>span{transform:translateY(105%)}
         <p>Tus palabras le llegan impresas con el pago de la cosecha. Si quieres, suma una propina: va completa a la familia.</p>
         <div class="ri-tips" id="riTips" role="group" aria-label="Propina"><button data-tip="0" aria-pressed="true">Sin propina</button><button data-tip="20">$20</button><button data-tip="50">$50</button><button data-tip="100">$100</button></div>
         <p class="ph-note" id="riTipNote" hidden>La propina se activa cuando conectemos el pago en línea. Por ahora tu mensaje sí se envía.</p>
-        <form id="riForm" name="mensaje-productor" method="POST" data-netlify="true">
+        <form id="riForm" name="mensaje-productor">
           <input type="hidden" name="form-name" value="mensaje-productor"><input type="hidden" name="lote" id="riLot"><input type="hidden" name="propina" id="riTip" value="0">
           <label class="sr" for="riFrom" style="position:absolute;left:-9999px">Tu nombre</label><input id="riFrom" name="nombre" placeholder="Tu nombre y ciudad (opcional)" autocomplete="name">
           <label class="sr" for="riText" style="position:absolute;left:-9999px">Mensaje</label><textarea id="riText" name="mensaje" required placeholder="Ej. Gracias, su café me acompaña cada mañana en Monterrey."></textarea>
@@ -1015,6 +1099,21 @@ html.js .reveal-line>span{transform:translateY(105%)}
 const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ====== DATOS DE CONTACTO: cámbialos aquí y todo el sitio se actualiza ======
+   correo:       a dónde llegan pedidos y mensajes.
+   whatsapp:     número con código de país, solo dígitos (ej. '5215512345678'). Vacío = no se muestra.
+   web3formsKey: llave gratis de web3forms.com. Con ella los formularios llegan solos a tu correo;
+                 sin ella, se abre el correo de la persona con el mensaje listo.
+   instagram / tiktok: tu usuario sin @. Vacío = no se muestra.                      */
+const NOMADA={correo:'hola@nomadacafe.mx',whatsapp:'',web3formsKey:'',instagram:'',tiktok:''};
+async function enviarForm(asunto,campos){
+  if(campos.botcheck)return 'ok';delete campos.botcheck;
+  if(NOMADA.web3formsKey){try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:NOMADA.web3formsKey,subject:'Nómada Café · '+asunto,from_name:'Sitio Nómada Café'},campos))});const j=await r.json();if(j.success)return 'ok'}catch(e){}}
+  const cuerpo=Object.entries(campos).filter(([k,v])=>v&&k!=='acepto').map(([k,v])=>k.charAt(0).toUpperCase()+k.slice(1)+': '+v).join('\n');
+  location.href='mailto:'+NOMADA.correo+'?subject='+encodeURIComponent('Nómada Café · '+asunto)+'&body='+encodeURIComponent(cuerpo);
+  return 'correo';
+}
+const datosForm=f=>Object.fromEntries([...new FormData(f)].map(([k,v])=>[k,String(v).trim()]));
 const hasG=typeof gsap!=='undefined'&&typeof ScrollTrigger!=='undefined';
 
 /* ---------- data ---------- */
@@ -1208,10 +1307,38 @@ function addToCart(s,form){const p=PRODUCTS.find(x=>x.s===s);if(!p)return false;
 function renderCart(){
   const n=cart.reduce((a,c)=>a+c.q,0);$('#bagCount').textContent=n;$('#cartSub').textContent=n+(n===1?' café':' cafés');
   $('#cartItems').innerHTML=cart.length?cart.map((c,i)=>{const p=PRODUCTS.find(x=>x.s===c.s);return `<div class="ci"><div class="th" style="${bagStyle(p)}"></div><div><b>${esc(p.t)}</b><small>${esc(c.f)} · ${esc(p.reg)}</small></div><div class="q"><button data-q="${i}" data-d="-1" aria-label="Quitar uno">−</button>${c.q}<button data-q="${i}" data-d="1" aria-label="Agregar uno">+</button></div></div>`}).join(''):'<p style="color:var(--mute)">Tu bolsa está vacía. Prueba el quiz o pregúntale a Nómada IA qué café te va.</p>';
+  const cf=document.getElementById('cartF');if(cf&&!document.getElementById('coWrap'))cf.hidden=false;
 }
 renderCart();
 $('#cartItems').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const c=cart[+b.dataset.q];c.q+=+b.dataset.d;if(c.q<1)cart.splice(+b.dataset.q,1);saveCart()});
-$('#checkout').addEventListener('click',()=>{$('#cartNote').textContent=cart.length?'Tu pedido quedó guardado en esta página. El pago en línea se activa cuando conectemos la tienda (Shopify o Mercado Pago).':'Agrega un café primero.'});
+function resumenPedido(){return cart.map(c=>{const p=PRODUCTS.find(x=>x.s===c.s);return c.q+' × '+(p?p.t:c.s)+' ('+c.f+')'}).join('\n')}
+function cartForm(){const wa=NOMADA.whatsapp;return `<form class="co nf" id="coForm" novalidate>
+<h4>Datos de entrega</h4>
+<label>Nombre completo<input name="nombre" required autocomplete="name"></label>
+<label>Correo<input name="correo" type="email" required autocomplete="email"></label>
+<label>Teléfono / WhatsApp<input name="telefono" type="tel" required autocomplete="tel"></label>
+<label>Código postal<input name="cp" required inputmode="numeric" autocomplete="postal-code" maxlength="5"></label>
+<label>Dirección (calle, número, colonia, ciudad y estado)<textarea name="direccion" required autocomplete="street-address"></textarea></label>
+<label>Notas (opcional)<input name="notas" placeholder="Ej. es regalo, horario de entrega"></label>
+<label class="hp" aria-hidden="true">No llenar<input name="botcheck" tabindex="-1" autocomplete="off"></label>
+<label class="chk"><input type="checkbox" name="acepto" required><span>Acepto los <a href="terminos.html" target="_blank">términos</a> y el <a href="aviso-de-privacidad.html" target="_blank">aviso de privacidad</a>.</span></label>
+<button class="btn solid" type="submit" style="justify-content:center">${wa?'Enviar pedido por WhatsApp':'Enviar pedido'}</button>
+<button class="back" type="button" id="coBack">Volver a mi bolsa</button>
+<p class="nf-msg" id="coMsg" aria-live="polite"></p></form>`}
+$('#checkout').addEventListener('click',()=>{
+  if(!cart.length){$('#cartNote').textContent='Agrega un café primero.';return}
+  $('#cartF').hidden=true;const w=document.createElement('div');w.id='coWrap';w.innerHTML=cartForm();$('#cartItems').appendChild(w);
+  const f=$('#coForm');f.querySelector('input').focus();
+  $('#coBack').addEventListener('click',()=>{w.remove();$('#cartF').hidden=false});
+  f.addEventListener('submit',async e=>{e.preventDefault();const m=$('#coMsg');
+    if(!f.checkValidity()){f.reportValidity();m.textContent='Revisa los campos marcados.';return}
+    const d=datosForm(f);d.pedido=resumenPedido();
+    try{const prev=JSON.parse(localStorage.getItem('nomada-pedidos')||'[]');prev.push({fecha:new Date().toISOString(),pedido:d.pedido});localStorage.setItem('nomada-pedidos',JSON.stringify(prev.slice(-10)))}catch(err){}
+    if(NOMADA.whatsapp){const t='Hola, quiero hacer este pedido en Nómada Café:\n'+d.pedido+'\n\nNombre: '+d.nombre+'\nCorreo: '+d.correo+'\nTeléfono: '+d.telefono+'\nCP: '+d.cp+'\nDirección: '+d.direccion+(d.notas?'\nNotas: '+d.notas:'');window.open('https://wa.me/'+NOMADA.whatsapp+'?text='+encodeURIComponent(t),'_blank','noopener');cart=[];saveCart();$('#cartItems').appendChild(w);w.innerHTML='<p class="nf-msg">Abrimos WhatsApp con tu pedido listo. Envíalo y te confirmamos el total con envío.</p>';$('#cartF').hidden=false;return}
+    m.textContent='Enviando…';const r=await enviarForm('Pedido de '+d.nombre,d);
+    if(r==='ok'){cart=[];saveCart();$('#cartItems').appendChild(w);w.innerHTML='<p class="nf-msg">¡Gracias, '+esc(d.nombre.split(' ')[0])+'! Recibimos tu pedido. Te escribimos a '+esc(d.correo)+' con el total y las formas de pago.</p>';$('#cartF').hidden=false}
+    else m.textContent='Abrimos tu correo con el pedido listo. Solo falta que lo envíes.';});
+});
 
 /* ---------- drawers ---------- */
 const scrim=$('#scrim');let openD=null;
@@ -1352,12 +1479,10 @@ $('#riRadio').addEventListener('click',()=>{$('#rPlay').click();setTimeout(riRad
 $('#riPlay').addEventListener('click',()=>{const v=$('#riVid');if(v.dataset.src&&!v.getAttribute('src'))v.src=v.dataset.src;v.play().then(()=>v.parentNode.classList.add('playing')).catch(()=>{})});
 $('#riTips').addEventListener('click',e=>{const b=e.target.closest('[data-tip]');if(!b)return;$$('#riTips button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#riTip').value=b.dataset.tip;$('#riTipNote').hidden=b.dataset.tip==='0'});
 /* GitHub Pages no recibe formularios: ahí se abre un correo ya escrito */
-const SOLO_CORREO=/\.github\.io$/.test(location.hostname);
-function abrirCorreo(asunto,cuerpo){location.href='mailto:hola@nomadacafe.mx?subject='+encodeURIComponent(asunto)+'&body='+encodeURIComponent(cuerpo)}
 $('#riForm').addEventListener('submit',async e=>{e.preventDefault();const f=e.target,m=$('#riMsg');
-  if(SOLO_CORREO){abrirCorreo('Mensaje para el productor · lote '+$('#riLot').value,$('#riText').value+'\n\n'+$('#riFrom').value);m.textContent='Abrimos tu correo con el mensaje listo. Solo falta que lo envíes.';return}
-  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams(new FormData(f)).toString()});m.textContent=r.ok?'Gracias. Tu mensaje le llegará a la familia con el pago de la cosecha.':'Guardamos tu mensaje. Se enviará cuando el sitio esté publicado.'}catch(err){m.textContent='Guardamos tu mensaje. Se enviará cuando el sitio esté publicado.'}
-  $('#riText').value=''});
+  const d=datosForm(f);delete d['form-name'];m.textContent='Enviando…';const r=await enviarForm('Mensaje para el productor · lote '+d.lote,d);
+  m.textContent=r==='ok'?'Gracias. Tu mensaje le llegará a la familia con el pago de la cosecha.':'Abrimos tu correo con el mensaje listo. Solo falta que lo envíes.';
+  if(r==='ok')$('#riText').value=''});
 $('#riPass').textContent='Ver mi pasaporte';$('#riPass').addEventListener('click',()=>{closeRitual();setTimeout(()=>{const t=$('#pasaporte');lenis?lenis.scrollTo(t):t.scrollIntoView()},100)});
 $('#riShop').addEventListener('click',()=>{closeRitual();setTimeout(()=>{const t=$('#cafes');lenis?lenis.scrollTo(t):t.scrollIntoView()},100)});
 $('#ritual').addEventListener('click',e=>{if(e.target.closest('[data-ri-tour]')){closeRitual();openTour(0)}
@@ -1368,12 +1493,26 @@ new MutationObserver(riRadioState).observe($('#radio'),{attributes:true,attribut
 (function(){let k=null;try{k=new URLSearchParams(location.search).get('lote')||(location.hash.match(/lote=([\w-]+)/i)||[])[1]}catch(e){}if(k)setTimeout(()=>openRitual(k),400)})();
 
 /* ---------- subscribe (Netlify Forms when published there) ---------- */
-$('#subForm').addEventListener('submit',e=>{
-  if(SOLO_CORREO){e.preventDefault();abrirCorreo('Avísame cuando abra la tienda','Quiero recibir noticias de Nómada Café. Mi correo: '+$('#email').value);$('#subMsg').textContent='Abrimos tu correo con el mensaje listo. Solo falta que lo envíes.';return}
-  const onNetlify=/netlify\.app$|nomada/.test(location.hostname)&&!/claude/.test(location.hostname);
-  if(onNetlify)return;
-  e.preventDefault();$('#subMsg').textContent='Esta es una vista previa: el registro de correos funciona en el sitio publicado.';
+$('#subForm').addEventListener('submit',async e=>{e.preventDefault();const m=$('#subMsg');m.textContent='Enviando…';
+  const r=await enviarForm('Quiere noticias y suscripción',{correo:$('#email').value.trim(),mensaje:'Quiero que me avisen cuando abra la tienda y la suscripción.'});
+  m.textContent=r==='ok'?'Listo. Te avisamos primero cuando abra la tienda.':'Abrimos tu correo con el mensaje listo. Solo falta que lo envíes.';if(r==='ok')$('#email').value='';
 });
+
+/* ---------- contacto ---------- */
+(function(){const i=[['Correo','<a href="mailto:'+NOMADA.correo+'">'+NOMADA.correo+'</a>']];
+  if(NOMADA.whatsapp)i.push(['WhatsApp','<a href="https://wa.me/'+NOMADA.whatsapp+'" target="_blank" rel="noopener">Escríbenos por WhatsApp</a>']);
+  if(NOMADA.instagram)i.push(['Instagram','<a href="https://instagram.com/'+NOMADA.instagram+'" target="_blank" rel="noopener">@'+NOMADA.instagram+'</a>']);
+  if(NOMADA.tiktok)i.push(['TikTok','<a href="https://www.tiktok.com/@'+NOMADA.tiktok+'" target="_blank" rel="noopener">@'+NOMADA.tiktok+'</a>']);
+  i.push(['Horario de atención','<span>Lunes a viernes, 9:00 a 18:00 (hora del centro de México)</span>']);
+  $('#ctInfo').innerHTML=i.map(([k,v])=>'<div><small>'+k+'</small>'+v+'</div>').join('');
+  const y=$('#yr');if(y)y.textContent=new Date().getFullYear();
+  const f=$('#ctForm');
+  document.addEventListener('click',e=>{const a=e.target.closest('[data-motivo]');if(a)f.motivo.value=a.dataset.motivo});
+  f.addEventListener('submit',async e=>{e.preventDefault();const m=$('#ctMsg');
+    if(!f.checkValidity()){f.reportValidity();m.textContent='Revisa los campos marcados.';return}
+    const d=datosForm(f);m.textContent='Enviando…';const r=await enviarForm(d.motivo+' · '+d.nombre,d);
+    if(r==='ok'){f.reset();m.textContent='Gracias. Te respondemos en un día hábil.'}else m.textContent='Abrimos tu correo con el mensaje listo. Solo falta que lo envíes.'});
+})();
 
 /* ---------- tour ---------- */
 const tour=$('#tour');let ti=0;
